@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rajesh Duggempudi — Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple-deep: #5B21B6;
+    --purple-mid: #6D28D9;
+    --purple-raised: #7C3AED;
+    --purple-line: #8B5CF6;
+    --white: #FFFFFF;
+    --ink: #1A1024;
+    --ink-soft: #5B5468;
+    --blue: #0071CE;
+    --blue-dark: #004C91;
+    --yellow: #FFC220;
+    --gray-bg: #F5F4F8;
+    --sans: 'Poppins', sans-serif;
+    --body: 'Inter', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--purple-deep);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(255,194,32,0.14), transparent 40%),
+      radial-gradient(circle at 88% 0%, rgba(0,113,206,0.20), transparent 45%);
+    color: var(--white);
+    font-family: var(--body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--yellow); color: var(--ink); }
+  a { color: inherit; text-decoration: none; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- top bar: just contact info, nothing else ---------- */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: var(--purple-deep);
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+  }
+  .topbar-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .topbar-contact {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--body);
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--white);
+    transition: color 0.15s ease;
+  }
+  .topbar-contact:hover { color: var(--yellow); }
+  .topbar-contact .icon { font-size: 15px; }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 76px 0 56px; text-align: center; }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,194,32,0.18);
+    border: 1px solid rgba(255,194,32,0.45);
+    color: var(--yellow);
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 12.5px;
+    padding: 7px 16px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+  }
+  h1 {
+    font-family: var(--sans);
+    font-weight: 800;
+    font-size: clamp(34px, 5.5vw, 54px);
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .hero-role {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 17px;
+    color: #EDE4FB;
+    margin-bottom: 22px;
+  }
+  .hero-summary {
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 16px;
+    color: #EDE4FB;
+  }
+
+  /* ---------- section scaffolding ---------- */
+  section { padding: 52px 0; }
+  .section-eyebrow {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--yellow);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: var(--sans);
+    font-weight: 800;
+    font-size: 28px;
+    margin-bottom: 32px;
+    color: var(--white);
+  }
+
+  /* ---------- skills row ---------- */
+  .skills-shelf {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+  }
+  .skill-card {
+    background: var(--white);
+    color: var(--ink);
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.16);
+  }
+  .skill-card-label {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+  }
+  .skill-card-items { font-size: 13.5px; color: var(--ink-soft); line-height: 1.7; }
+
+  /* ---------- COMPANY CARDS ---------- */
+  .company-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .company-card {
+    background: var(--white);
+    border-radius: 18px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 14px 30px rgba(0,0,0,0.20);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 3px solid transparent;
+  }
+  .company-card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(0,0,0,0.26); }
+  .company-card.active { border-color: var(--yellow); }
+
+  .company-card-top {
+    padding: 26px 24px 20px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .company-logo-badge {
+    width: 52px; height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--sans);
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--white);
+    flex-shrink: 0;
+  }
+  .badge-1 { background: linear-gradient(135deg, var(--blue), var(--blue-dark)); }
+  .badge-2 { background: linear-gradient(135deg, #8A4FD1, #5B21B6); }
+  .badge-3 { background: linear-gradient(135deg, #FF9F1C, #E07B00); }
+
+  .company-status {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 11px;
+    padding: 5px 11px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .status-current { background: #E3F8EC; color: #1E9E5A; }
+  .status-past { background: var(--gray-bg); color: var(--ink-soft); }
+  .status-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+  .company-card-body { padding: 0 24px 24px; color: var(--ink); }
+  .company-role {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+  .company-name { font-size: 14px; color: var(--ink-soft); margin-bottom: 4px; }
+  .company-dates {
+    font-size: 12.5px;
+    color: var(--blue);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .company-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .mini-tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    background: var(--gray-bg);
+    color: var(--ink-soft);
+    border-radius: 20px;
+  }
+  .expand-hint {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--blue);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .expand-hint .arrow { transition: transform 0.25s ease; display: inline-block; }
+  .company-card.active .expand-hint .arrow { transform: rotate(180deg); }
+
+  .company-detail {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+    background: var(--gray-bg);
+  }
+  .company-card.active .company-detail { max-height: 900px; }
+  .company-detail-inner { padding: 22px 24px 26px; }
+  .company-detail-inner ul { list-style: none; }
+  .company-detail-inner li {
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .company-detail-inner li:last-child { margin-bottom: 0; }
+  .company-detail-inner li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--blue);
+    font-weight: 800;
+    font-size: 13px;
+  }
+
+  /* ---------- highlights ---------- */
+  .highlight-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+  }
+  .highlight-card {
+    background: var(--purple-raised);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 16px;
+    padding: 24px;
+  }
+  .highlight-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: var(--yellow);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 18px;
+    margin-bottom: 14px;
+  }
+  .highlight-title { font-family: var(--sans); font-weight: 700; font-size: 16px; margin-bottom: 8px; }
+  .highlight-desc { font-size: 13.5px; color: #EDE4FB; }
+
+  /* ---------- education ---------- */
+  .edu-card {
+    background: var(--white);
+    color: var(--ink);
+    border-radius: 16px;
+    padding: 26px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.16);
+  }
+  .edu-school { font-family: var(--sans); font-weight: 700; font-size: 18px; }
+  .edu-degree { font-size: 14px; color: var(--ink-soft); margin-top: 4px; }
+  .edu-date {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--blue);
+    background: #E8F2FC;
+    padding: 6px 14px;
+    border-radius: 20px;
+  }
+
+  /* ---------- footer: simple contact card ---------- */
+  footer { padding: 56px 0 64px; text-align: center; }
+  .footer-card {
+    background: var(--white);
+    color: var(--ink);
+    border-radius: 24px;
+    padding: 48px 36px;
+  }
+  .footer-call { font-family: var(--sans); font-weight: 800; font-size: clamp(24px, 4vw, 32px); margin-bottom: 24px; }
+  .footer-links { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; }
+  .footer-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--blue);
+    transition: color 0.15s ease;
+  }
+  .footer-link:hover { color: var(--blue-dark); }
+  .footer-link .icon { font-size: 17px; }
+  .footer-meta { margin-top: 28px; font-size: 12px; color: #D9C9F2; }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 0 18px; }
+    section { padding: 36px 0; }
+    .hero { padding: 52px 0 40px; }
+    .footer-card { padding: 34px 22px; }
+    .topbar-inner { gap: 18px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .company-card, .company-detail, .expand-hint .arrow { transition: none; }
+  }
+
+  a:focus-visible, .company-card:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="topbar-contact" href="mailto:rajeshduggempudi7@gmail.com">
+      <span class="icon">✉️</span> rajeshduggempudi7@gmail.com
+    </a>
+    <a class="topbar-contact" href="tel:+14173199190">
+      <span class="icon">📞</span> +1 (417) 319-9190
+    </a>
+  </div>
+</div>
+
+<header class="hero wrap">
+  <div class="hero-badge">● Open to new opportunities</div>
+  <h1>Rajesh Duggempudi</h1>
+  <div class="hero-role">Backend &amp; Full-Stack Software Engineer</div>
+  <p class="hero-summary">
+    I build backend systems that handle scale without breaking — Java, Spring Boot,
+    Kafka, and AWS are my everyday tools. Three years across IBM, Cognefi, and
+    Mindstack Technologies, shipping APIs and microservices that stay fast under pressure.
+  </p>
+</header>
+
+<section id="skills" class="wrap">
+  <div class="section-eyebrow">What I work with</div>
+  <div class="section-title">Technical Stack</div>
+  <div class="skills-shelf">
+    <div class="skill-card">
+      <div class="skill-card-label">Languages</div>
+      <div class="skill-card-items">Java, Python, JavaScript, TypeScript, SQL</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-label">Backend &amp; APIs</div>
+      <div class="skill-card-items">Spring Boot, Spring MVC, REST APIs, Microservices, Kafka, Node.js</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-label">Frontend</div>
+      <div class="skill-card-items">ReactJS, Angular, HTML5, CSS3, Bootstrap</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-label">Cloud &amp; Infra</div>
+      <div class="skill-card-items">AWS (EC2, ECS, S3, RDS, Lambda), Azure, Docker, Kubernetes</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-label">Databases</div>
+      <div class="skill-card-items">MySQL, PostgreSQL, MongoDB, Oracle, SQL Server</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-label">CI/CD &amp; DevOps</div>
+      <div class="skill-card-items">Jenkins, Git, GitHub Actions, Maven</div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="wrap">
+  <div class="section-eyebrow">Click a card to see the details</div>
+  <div class="section-title">Work Experience</div>
+
+  <div class="company-grid" id="companyGrid">
+
+    <div class="company-card" data-company="mindstack">
+      <div class="company-card-top">
+        <div class="company-logo-badge badge-1">M</div>
+        <div class="company-status status-current"><span class="status-dot"></span>Current</div>
+      </div>
+      <div class="company-card-body">
+        <div class="company-role">Java Developer</div>
+        <div class="company-name">Mindstack Technologies — Illinois, USA</div>
+        <div class="company-dates">Apr 2026 — Present</div>
+        <div class="company-tags">
+          <span class="mini-tag">Java</span>
+          <span class="mini-tag">Spring Boot</span>
+          <span class="mini-tag">Kafka</span>
+        </div>
+        <div class="expand-hint">See experience <span class="arrow">▾</span></div>
+      </div>
+      <div class="company-detail">
+        <div class="company-detail-inner">
+          <ul>
+            <li>Designed and developed scalable backend services using Java and Spring Boot to support high-traffic distributed systems, ensuring reliability, low latency, and fault-tolerant API performance in production.</li>
+            <li>Built RESTful APIs and microservices supporting large-scale digital workflows, improving system throughput through optimized service design and efficient data processing.</li>
+            <li>Worked extensively with Kafka-based event-driven architecture to enable asynchronous communication between services and improve scalability under heavy load.</li>
+            <li>Debugged and resolved complex issues in distributed systems by analyzing logs, metrics, and traces across multiple services, improving system stability and uptime.</li>
+            <li>Implemented CI/CD pipelines using Git and Jenkins, enabling automated builds, testing, and deployments to improve release speed and consistency.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="company-card" data-company="cognefi">
+      <div class="company-card-top">
+        <div class="company-logo-badge badge-2">C</div>
+        <div class="company-status status-past"><span class="status-dot"></span>9 months</div>
+      </div>
+      <div class="company-card-body">
+        <div class="company-role">Software Developer</div>
+        <div class="company-name">Cognefi Info Solutions Pvt Ltd — Delaware, USA</div>
+        <div class="company-dates">Jul 2025 — Apr 2026</div>
+        <div class="company-tags">
+          <span class="mini-tag">Microservices</span>
+          <span class="mini-tag">SQL Server</span>
+          <span class="mini-tag">REST APIs</span>
+        </div>
+        <div class="expand-hint">See experience <span class="arrow">▾</span></div>
+      </div>
+      <div class="company-detail">
+        <div class="company-detail-inner">
+          <ul>
+            <li>Developed scalable backend services using Java, Spring Boot, and REST APIs to support enterprise-level distributed applications handling high data volumes.</li>
+            <li>Implemented microservices architecture with focus on scalability, maintainability, and performance optimization across multiple business domains.</li>
+            <li>Built event-driven workflows using messaging systems to improve system responsiveness and reduce processing bottlenecks.</li>
+            <li>Optimized database queries and indexing strategies in SQL Server and MySQL, improving performance for large-scale transactional workloads.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="company-card" data-company="ibm">
+      <div class="company-card-top">
+        <div class="company-logo-badge badge-3">I</div>
+        <div class="company-status status-past"><span class="status-dot"></span>2 yr 2 mo</div>
+      </div>
+      <div class="company-card-body">
+        <div class="company-role">Full Stack Developer</div>
+        <div class="company-name">IBM — India</div>
+        <div class="company-dates">Apr 2021 — Jun 2023</div>
+        <div class="company-tags">
+          <span class="mini-tag">ReactJS</span>
+          <span class="mini-tag">Spring Boot</span>
+          <span class="mini-tag">Oracle</span>
+        </div>
+        <div class="expand-hint">See experience <span class="arrow">▾</span></div>
+      </div>
+      <div class="company-detail">
+        <div class="company-detail-inner">
+          <ul>
+            <li>Built enterprise-scale full-stack applications using Java, Spring Boot, ReactJS, and REST APIs supporting large-scale business operations.</li>
+            <li>Designed and maintained microservices handling high-volume transactions and data processing in distributed environments.</li>
+            <li>Worked on SQL Server and Oracle databases, implementing schema design, query optimization, and performance tuning for critical systems.</li>
+            <li>Implemented CI/CD pipelines using Jenkins and Maven to automate build, test, and deployment processes.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="about" class="wrap">
+  <div class="section-eyebrow">Why work with me</div>
+  <div class="section-title">What I Bring</div>
+  <div class="highlight-grid">
+    <div class="highlight-card">
+      <div class="highlight-icon">⚡</div>
+      <div class="highlight-title">Built for scale</div>
+      <div class="highlight-desc">Event-driven, Kafka-based architecture designed to stay fast under heavy load.</div>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-icon">🔍</div>
+      <div class="highlight-title">Calm under fire</div>
+      <div class="highlight-desc">Traced and resolved complex production issues across multi-service systems.</div>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-icon">🚀</div>
+      <div class="highlight-title">Ships fast, ships clean</div>
+      <div class="highlight-desc">CI/CD pipelines that turn code review into production in minutes, not days.</div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="section-eyebrow">Background</div>
+  <div class="section-title">Education</div>
+  <div class="edu-card">
+    <div>
+      <div class="edu-school">Missouri State University</div>
+      <div class="edu-degree">M.S. in Computer Science — Springfield, Missouri, USA</div>
+    </div>
+    <div class="edu-date">May 2025</div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div class="footer-card">
+    <div class="footer-call">Let's connect</div>
+    <div class="footer-links">
+      <a class="footer-link" href="mailto:rajeshduggempudi7@gmail.com">
+        <span class="icon">✉️</span> rajeshduggempudi7@gmail.com
+      </a>
+      <a class="footer-link" href="tel:+14173199190">
+        <span class="icon">📞</span> +1 (417) 319-9190
+      </a>
+    </div>
+  </div>
+  <div class="footer-meta">© 2026 Rajesh Duggempudi</div>
+</footer>
+
+<script>
+  document.querySelectorAll('.company-card').forEach(card => {
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-expanded', 'false');
+
+    function toggle() {
+      const isActive = card.classList.contains('active');
+      document.querySelectorAll('.company-card').forEach(c => {
+        c.classList.remove('active');
+        c.setAttribute('aria-expanded', 'false');
+      });
+      if (!isActive) {
+        card.classList.add('active');
+        card.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    card.addEventListener('click', toggle);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggle();
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
